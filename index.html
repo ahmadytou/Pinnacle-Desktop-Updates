@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinnacle ERP</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="card" aria-live="polite">
+      <img class="mark" src="/pinnacle-mark.png" alt="Pinnacle Technology" />
+      <h1>Pinnacle ERP</h1>
+
+      <section id="connecting">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="muted">Connecting to Pinnacle ERP…</p>
+      </section>
+
+      <section id="offline" hidden>
+        <p class="title">Can't reach Pinnacle ERP</p>
+        <p class="muted">
+          Please check your internet connection and try again.<br />
+          Internet connection check karein aur dobara koshish karein.
+        </p>
+        <button id="retry" type="button">Try again</button>
+      </section>
+    </main>
+    <footer class="muted">Pinnacle Technology<span id="version"></span></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

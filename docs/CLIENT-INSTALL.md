@@ -1,0 +1,55 @@
+# Pinnacle ERP — Mac par install karne ka tareeqa
+
+**Pinnacle ERP for macOS: installation guide** (Intel aur Apple Silicon (M1/M2/M3/M4) dono Macs par chalta hai. Requires macOS 10.15 or newer.)
+
+## 1. Install
+
+1. `Pinnacle-ERP_x.y.z_universal.dmg` file download karein. *(Download the .dmg file.)*
+2. File par double-click karein. Ek window khulegi.
+3. **Pinnacle ERP** icon ko **Applications** folder par drag karein. *(Drag the icon onto Applications.)*
+4. Window band kar dein aur DMG ko eject kar dein (Finder sidebar mein ⏏).
+
+## 2. Pehli dafa kholna (sirf ek baar, only the first time)
+
+Yeh app Apple App Store se nahi hai, is liye macOS pehli dafa warning dikhata hai. Yeh normal hai, aur sirf ek baar karna padta hai.
+*(The app isn't from the App Store, so macOS warns you the first time. This is expected and only happens once.)*
+
+### macOS 15 (Sequoia) ya naya, macOS 26 samait (or newer, including macOS 26)
+
+1. **Applications** mein **Pinnacle ERP** par double-click karein. Message aayega: *"Pinnacle ERP" Not Opened*. **Done** dabayein.
+2. **System Settings → Privacy & Security** kholein.
+3. Neeche scroll karein. Wahan likha hoga *"Pinnacle ERP" was blocked…*. **Open Anyway** dabayein.
+4. Mac ka password / Touch ID dein, phir **Open** dabayein.
+
+### macOS 14 (Sonoma) ya purana (or older)
+
+1. **Applications** mein **Pinnacle ERP** par **right-click** (ya Control + click) karein, phir **Open**.
+2. Warning mein dobara **Open** dabayein.
+
+Iske baad app hamesha normal double-click se khulegi. *(After this, it opens normally.)*
+
+### Agar "damaged" ya "can't be opened" likha aaye (if it says "damaged")
+
+**Terminal** app kholein aur yeh command paste karke Enter dabayein:
+
+```bash
+xattr -cr "/Applications/Pinnacle ERP.app"
+```
+
+Phir app dobara kholein.
+
+## 3. Updates
+
+App khud updates check karti hai. Naya version aane par message aayega. **Install & Restart** dabayein, app update ho kar dobara khul jayegi. Kuch download ya install karne ki zaroorat nahi.
+Manually check karne ke liye: menu **Pinnacle ERP → Check for Updates…**
+*(The app checks for updates automatically on launch. Click "Install & Restart" when asked.)*
+
+## 4. Masail (troubleshooting)
+
+| Masla | Hal |
+|---|---|
+| "Can't reach Pinnacle ERP" | Internet check karein, phir **Try again** dabayein. |
+| Page atak gaya / blank | **⌘R** (Reload), ya menu **View → Go to Home** (⇧⌘H). |
+| Download ki hui file | Reports/exports **Downloads** folder mein save hote hain, aur Finder khud khul jata hai. |
+
+Madad ke liye Pinnacle Technology se rabta karein. *(For help, contact Pinnacle Technology.)*

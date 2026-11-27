@@ -1,0 +1,23 @@
+# Pinnacle ERP — macOS desktop app
+
+A Tauri v2 wrapper around [cmc.pinnacletechnology.biz](https://cmc.pinnacletechnology.biz) by Pinnacle Technology.
+
+- Universal `.dmg` (Intel + Apple Silicon)
+- Offline screen with retry when the ERP can't be reached
+- Signed over-the-air updates from GitHub Releases (free)
+- ERP popups open in app windows that share the login, and downloads go to `~/Downloads`
+
+| Doc | For |
+|---|---|
+| [docs/CLIENT-INSTALL.md](docs/CLIENT-INSTALL.md) | Clients: how to install (Roman Urdu / English) |
+| [docs/RELEASING.md](docs/RELEASING.md) | You: signing key, GitHub setup, how to ship an update |
+
+## Develop
+
+```bash
+npm install
+npm run tauri dev
+```
+
+Code: `src/` is the loader/offline page (bundled). `src-tauri/src/` holds the window, menu, updater and downloads logic.
+The remote ERP site has no access to Tauri APIs (`src-tauri/capabilities/default.json`).
