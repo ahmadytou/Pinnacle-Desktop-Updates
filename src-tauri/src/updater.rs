@@ -6,10 +6,9 @@ use tauri::AppHandle;
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 use tauri_plugin_updater::{Update, UpdaterExt};
 
-use crate::{
-    install_location,
-    window::{main_window, APP_TITLE},
-};
+#[cfg(target_os = "macos")]
+use crate::install_location;
+use crate::window::{main_window, APP_TITLE};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum CheckMode {
@@ -22,6 +21,7 @@ pub enum CheckMode {
 static BUSY: AtomicBool = AtomicBool::new(false);
 
 pub fn spawn_check(app: AppHandle, mode: CheckMode) {
+    #[cfg(target_os = "macos")]
     if let Some(bundle) = install_location::bundle_needing_move() {
         install_location::prompt_move(app, bundle);
         return;

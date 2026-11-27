@@ -1,4 +1,5 @@
 mod downloads;
+#[cfg(target_os = "macos")]
 mod install_location;
 mod menu;
 mod updater;

@@ -1,10 +1,10 @@
-# Pinnacle ERP — macOS desktop app
+# Pinnacle ERP — desktop app (macOS + Windows)
 
 A Tauri v2 wrapper around [cmc.pinnacletechnology.biz](https://cmc.pinnacletechnology.biz) by Pinnacle Technology.
 
-- Universal `.dmg` (Intel + Apple Silicon)
+- macOS universal `.dmg` (Intel + Apple Silicon) and Windows 10/11 installer (`-setup.exe`)
 - Offline screen with retry when the ERP can't be reached
-- Signed over-the-air updates from GitHub Releases (free)
+- Signed over-the-air updates for both platforms from GitHub Releases (free)
 - ERP popups open in app windows that share the login, and downloads go to `~/Downloads`
 
 | Doc | For |

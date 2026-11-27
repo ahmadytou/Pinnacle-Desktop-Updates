@@ -36,8 +36,12 @@ folder, and `.gitignore` blocks `*.key` just in case.
    ```bash
    git commit -am "release 1.0.1" && git tag v1.0.1 && git push && git push origin v1.0.1
    ```
-3. GitHub Actions (`.github/workflows/release.yml`) builds the universal `.dmg`, the signed `.app.tar.gz` updater bundle and
-   `latest.json`, then publishes the release (about 10–15 min, **Actions** tab). Clients get the prompt on their next launch.
+3. GitHub Actions (`.github/workflows/release.yml`) builds the Mac universal `.dmg` and then the Windows `-setup.exe`, with
+   signed updater bundles and one `latest.json` covering both. The release stays a draft until both are uploaded, then it is
+   published (about 25 min, **Actions** tab). Mac and Windows clients get the prompt on their next launch.
+
+Every push to `main` also runs `.github/workflows/ci.yml`, which builds both installers **without** releasing them.
+Download them from the run's **Artifacts** section to try a build before tagging.
 
 To add release notes that clients see in the update dialog, edit the release body on GitHub after it's published.
 `latest.json`'s `notes` field comes from `releaseBody` in the workflow.
@@ -62,3 +66,8 @@ To remove the warning entirely: join the Apple Developer Program, then set `bund
 "Developer ID Application" certificate and add `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`,
 `APPLE_PASSWORD` (app-specific password) and `APPLE_TEAM_ID` as Actions secrets/env for `tauri-action`. Tauri then signs
 and notarizes automatically.
+
+**Windows** shows "Windows protected your PC" (SmartScreen) on first install because the installer isn't code-signed.
+Clients click **More info → Run anyway** once. Updates downloaded by the app itself don't trigger it. To remove the warning,
+sign the installer: Microsoft Azure Artifact Signing (roughly $10/month) or an OV/EV code-signing certificate (roughly
+$200–400/year), configured under `bundle.windows` in `src-tauri/tauri.windows.conf.json`.

@@ -47,6 +47,16 @@ App khud updates check karti hai. Naya version aane par message aayega. **Instal
 Manually check karne ke liye: menu **Pinnacle ERP → Check for Updates…**
 *(The app checks for updates automatically on launch. Click "Install & Restart" when asked.)*
 
+## Windows par install (Windows 10 / 11)
+
+1. Release page se `Pinnacle.ERP_x.y.z_x64-setup.exe` download karein. *(Download the -setup.exe file.)*
+2. File par double-click karein.
+3. Agar blue screen aaye **"Windows protected your PC"**, to **More info** dabayein, phir **Run anyway**. Yeh sirf pehli dafa hota hai, kyunki app paid certificate se signed nahi hai.
+4. Installer mein **Install** dabayein. Admin password ki zaroorat nahi.
+5. Start Menu ya Desktop shortcut se **Pinnacle ERP** kholein.
+
+Updates Windows par bhi khud aate hain: message aane par **Install & Restart** dabayein, installer chhoti si progress window dikha kar app dobara khol dega.
+
 ## 4. Masail (troubleshooting)
 
 | Masla | Hal |
