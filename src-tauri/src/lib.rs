@@ -1,4 +1,5 @@
 mod downloads;
+mod install_location;
 mod menu;
 mod updater;
 mod window;
