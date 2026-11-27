@@ -4,7 +4,7 @@
 
 ## 1. Install
 
-1. `Pinnacle-ERP_x.y.z_universal.dmg` file download karein. *(Download the .dmg file.)*
+1. `Pinnacle.ERP_x.y.z_universal.dmg` file download karein. *(Download the .dmg file.)*
 2. File par double-click karein. Ek window khulegi.
 3. **Pinnacle ERP** icon ko **Applications** folder par drag karein. *(Drag the icon onto Applications.)*
 4. Window band kar dein aur DMG ko eject kar dein (Finder sidebar mein ⏏).
