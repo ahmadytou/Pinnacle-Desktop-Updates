@@ -7,16 +7,31 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <main class="card" aria-live="polite">
-      <img class="mark" src="/pinnacle-mark.png" alt="Pinnacle Technology" />
-      <h1>Pinnacle ERP</h1>
+    <main class="stage" aria-live="polite">
+      <div class="logo" aria-hidden="true">
+        <div class="glow"></div>
+        <svg class="orbit" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5fd0ff" />
+              <stop offset="1" stop-color="#1e5fe0" />
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="100" cy="100" r="92" />
+          <circle class="arc" cx="100" cy="100" r="92" />
+        </svg>
+        <img class="mark" src="/pinnacle-mark.png" alt="" />
+      </div>
 
-      <section id="connecting">
-        <div class="spinner" aria-hidden="true"></div>
-        <p class="muted">Connecting to Pinnacle ERP…</p>
+      <h1 class="brand" data-letters>Pinnacle ERP</h1>
+      <p class="tagline">by Pinnacle Technology</p>
+
+      <section id="connecting" class="status">
+        <div class="progress" aria-hidden="true"><span></span></div>
+        <p class="muted">Connecting…</p>
       </section>
 
-      <section id="offline" hidden>
+      <section id="offline" class="status" hidden>
         <p class="title">Can't reach Pinnacle ERP</p>
         <p class="muted">
           Please check your internet connection and try again.<br />
