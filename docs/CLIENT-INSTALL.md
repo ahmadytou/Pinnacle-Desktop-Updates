@@ -9,6 +9,9 @@
 3. **Pinnacle ERP** icon ko **Applications** folder par drag karein. *(Drag the icon onto Applications.)*
 4. Window band kar dein aur DMG ko eject kar dein (Finder sidebar mein ⏏).
 
+> ⚠️ **App ko DMG window ke andar se mat kholein.** Hamesha **Applications** folder se kholein, warna updates install nahi honge ("Update error").
+> *(Never run the app from inside the DMG window. Always open it from Applications, otherwise updates can't install.)*
+
 ## 2. Pehli dafa kholna (sirf ek baar, only the first time)
 
 Yeh app Apple App Store se nahi hai, is liye macOS pehli dafa warning dikhata hai. Yeh normal hai, aur sirf ek baar karna padta hai.
