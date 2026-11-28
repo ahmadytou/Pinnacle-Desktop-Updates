@@ -11,6 +11,7 @@ use crate::{
 };
 
 const CHECK_UPDATES: &str = "check-updates";
+const SWITCH_COMPANY: &str = "switch-company";
 const RELOAD: &str = "reload";
 const HOME: &str = "home";
 
@@ -19,8 +20,10 @@ pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let items = menu.items()?;
 
     let check_updates = MenuItem::with_id(app, CHECK_UPDATES, "Check for Updates…", true, None::<&str>)?;
+    let switch_company = MenuItem::with_id(app, SWITCH_COMPANY, "Switch Company…", true, None::<&str>)?;
     if let Some(app_menu) = items.first().and_then(|item| item.as_submenu()) {
         app_menu.insert(&check_updates, 1)?;
+        app_menu.insert(&switch_company, 2)?;
     }
 
     let reload = MenuItem::with_id(app, RELOAD, "Reload Page", true, Some("CmdOrCtrl+R"))?;
@@ -46,12 +49,18 @@ pub fn handle_event(app: &AppHandle, event: MenuEvent) {
                 let _ = window.eval("window.location.reload()");
             }
         }
-        HOME => {
-            if let Some(window) = main_window(app) {
-                let home = app.state::<HomeUrl>().0.clone();
-                let _ = window.navigate(home);
-            }
-        }
+        HOME => navigate_home(app, None),
+        SWITCH_COMPANY => navigate_home(app, Some("switch=1")),
         _ => {}
+    }
+}
+
+/// Opens the bundled loader page; with `switch=1` it shows the Company Code screen.
+fn navigate_home(app: &AppHandle, query: Option<&str>) {
+    let Some(window) = main_window(app) else { return };
+    let mut home = app.state::<HomeUrl>().0.clone();
+    home.set_query(query);
+    if let Err(err) = window.navigate(home) {
+        eprintln!("could not open the home page: {err}");
     }
 }

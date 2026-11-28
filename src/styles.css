@@ -88,7 +88,49 @@ body.leaving .stage { opacity: 0; transform: scale(1.06); filter: blur(4px); }
 
 /* ---- Status ---- */
 .status { margin-top: 32px; min-height: 64px; }
-#connecting { opacity: 0; animation: fade-in 0.6s ease 1.3s forwards; }
+.status { animation: rise-in 0.5s var(--ease-out) both; }
+/* On launch, let the logo and wordmark finish before the status area appears. */
+.intro .status { animation-delay: 1.3s; }
+
+/* ---- Company code form ---- */
+#company-form { display: flex; flex-direction: column; align-items: center; }
+.field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 8px;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(143 163 196 / 0.35);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgb(95 208 255 / 0.2);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 4px 11px 14px;
+  font: inherit;
+  font-size: 16px;
+  text-align: right;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.field input::placeholder { color: rgb(143 163 196 / 0.6); }
+.field input[aria-invalid="true"] { color: #ffb4b4; }
+.suffix { padding-right: 14px; color: var(--muted); white-space: nowrap; }
+.error { margin: 10px 0 0; color: #ff8a8a; font-size: 13px; }
+.hint { margin-top: 16px; font-size: 12px; }
+.actions { display: flex; gap: 10px; justify-content: center; }
+button.secondary { background: rgb(255 255 255 / 0.08); }
+button.secondary:hover { background: rgb(255 255 255 / 0.14); }
+button:disabled { opacity: 0.6; cursor: progress; }
 .progress {
   position: relative;
   width: 180px;
@@ -145,6 +187,10 @@ button:focus-visible { outline: 3px solid rgb(95 208 255 / 0.5); outline-offset:
   to { opacity: 1; transform: none; filter: none; }
 }
 @keyframes fade-in { to { opacity: 1; } }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes shimmer {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(250%); }
@@ -152,6 +198,6 @@ button:focus-visible { outline: 3px solid rgb(95 208 255 / 0.5); outline-offset:
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .brand span, .tagline, #connecting { opacity: 1; }
+  .brand span, .tagline, .status { opacity: 1; }
   .arc { stroke-dashoffset: 0; }
 }

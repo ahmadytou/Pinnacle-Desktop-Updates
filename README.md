@@ -1,6 +1,8 @@
 # Pinnacle ERP — desktop app (macOS + Windows)
 
-A Tauri v2 wrapper around [cmc.pinnacletechnology.biz](https://cmc.pinnacletechnology.biz) by Pinnacle Technology.
+A Tauri v2 desktop wrapper for Pinnacle Technology's client ERPs. Each client opens
+`https://<company-code>.pinnacletechnology.biz` (e.g. `cmccrm`, `albazzam`): the app asks for the company code once,
+remembers it, and offers **Switch Company…** in the menu. Adding a client needs no new build.
 
 - macOS universal `.dmg` (Intel + Apple Silicon) and Windows 10/11 installer (`-setup.exe`)
 - Offline screen with retry when the ERP can't be reached

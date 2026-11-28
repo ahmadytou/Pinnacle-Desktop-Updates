@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Bundled loader page only. The remote ERP site gets no Tauri API access.",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "core:window:allow-set-title"]
 }

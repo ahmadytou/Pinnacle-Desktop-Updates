@@ -6,7 +6,7 @@
     <title>Pinnacle ERP</title>
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
-  <body>
+  <body class="intro">
     <main class="stage" aria-live="polite">
       <div class="logo" aria-hidden="true">
         <div class="glow"></div>
@@ -31,13 +31,42 @@
         <p class="muted">Connecting…</p>
       </section>
 
+      <section id="setup" class="status" hidden>
+        <form id="company-form" novalidate>
+          <label class="title" for="company-code">Company Code</label>
+          <div class="field">
+            <input
+              id="company-code"
+              name="company-code"
+              type="text"
+              inputmode="url"
+              autocomplete="organization"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="e.g. cmccrm"
+              aria-describedby="company-hint company-error"
+            />
+            <span class="suffix" aria-hidden="true">.pinnacletechnology.biz</span>
+          </div>
+          <p id="company-error" class="error" role="alert" hidden></p>
+          <button id="company-submit" type="submit">Continue</button>
+        </form>
+        <p id="company-hint" class="muted hint">
+          Apna company code Pinnacle Technology se hasil karein.<br />
+          Get your company code from Pinnacle Technology.
+        </p>
+      </section>
+
       <section id="offline" class="status" hidden>
         <p class="title">Can't reach Pinnacle ERP</p>
         <p class="muted">
           Please check your internet connection and try again.<br />
           Internet connection check karein aur dobara koshish karein.
         </p>
-        <button id="retry" type="button">Try again</button>
+        <div class="actions">
+          <button id="retry" type="button">Try again</button>
+          <button id="change-company" class="secondary" type="button">Change company</button>
+        </div>
       </section>
     </main>
     <footer class="muted">Pinnacle Technology<span id="version"></span></footer>

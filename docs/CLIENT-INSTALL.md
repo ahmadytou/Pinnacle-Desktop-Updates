@@ -41,6 +41,14 @@ xattr -cr "/Applications/Pinnacle ERP.app"
 
 Phir app dobara kholein.
 
+## Company Code (Mac aur Windows dono, sirf ek baar)
+
+Pehli dafa app **Company Code** poochegi. Pinnacle Technology ka diya hua code daalein (jaise `cmccrm`) aur **Continue** dabayein.
+App yeh code yaad rakhegi aur aage seedha aap ki company ka ERP kholegi.
+*(On first launch, enter the company code Pinnacle Technology gave you, e.g. `cmccrm`. The app remembers it.)*
+
+Company badalni ho to: menu **Pinnacle ERP → Switch Company…** (Windows par **File → Switch Company…**).
+
 ## 3. Updates
 
 App khud updates check karti hai. Naya version aane par message aayega. **Install & Restart** dabayein, app update ho kar dobara khul jayegi. Kuch download ya install karne ki zaroorat nahi.
@@ -63,6 +71,8 @@ Updates Windows par bhi khud aate hain: message aane par **Install & Restart** d
 |---|---|
 | "Can't reach Pinnacle ERP" | Internet check karein, phir **Try again** dabayein. |
 | Page atak gaya / blank | **⌘R** (Reload), ya menu **View → Go to Home** (⇧⌘H). |
+| "Company not found" | Code dobara check karein, ya Pinnacle Technology se sahi code lein. |
+| Ghalat company khul gayi | Menu **Switch Company…** se sahi code daalein. |
 | Download ki hui file | Reports/exports **Downloads** folder mein save hote hain, aur Finder khud khul jata hai. |
 
 Madad ke liye Pinnacle Technology se rabta karein. *(For help, contact Pinnacle Technology.)*
